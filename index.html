@@ -165,7 +165,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 @media (max-width:900px){#re{left:50%;translate:-50% 0;bottom:calc(var(--pad) + 118px)}.num span{padding:5px 10px;font-size:12px}.num span i{font-size:14px}.num b{width:32px;height:32px;font-size:14px}.num.go b{width:42px;height:42px}}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="recherche.css?v=15"></head><body>
 <div id="app">
  <div id="world"><div class="stage" id="stage">
   <div class="view" id="v_quartier"></div><div class="view" id="v_tour"></div><div class="view" id="v_etage"></div><div class="view" id="v_penthouse"></div><div class="view" id="v_rooftop"></div><div class="view" id="v_rdc"></div>
@@ -257,7 +257,7 @@ function place(){if(!sel||view!="tour")return;const c=$("#card"),K=uz>1&&cam?cam
 
 function fit(){const W=innerWidth,H=innerHeight;let foc=.5;sc=Math.max(W/IW,H/IH);stage.style.width=IW+"px";stage.style.height=IH+"px";
  const over=IW*sc-W,lim=over/2;panX=Math.max(-lim,Math.min(lim,panX));ox=-over*foc+panX;oy=(H-IH*sc)*(view=="tour"?.42:view=="etage"?.5:.45);const DW=6045.9,DH=3400.8,s2=Math.max(W/DW,H/DH)*(W>900?1.14:1.02),l2=(DW*s2-W)/2,h2=DH*s2;if(view=="quartier")panX=Math.max(-l2,Math.min(l2,panX));
- qc={s:s2,x:W/2-1360*s2+(view=="quartier"?panX:0),y:Math.max(H-h2,Math.min(0,H*.56-h2*.545))+955.7*s2};if(view=="quartier")ox=-over*foc;{const mt=W>900?82:140,mb=W>900?100:275,s=Math.min(sc,(H-mt-mb)/1302);hp={s,x:W/2-1360*s+(view=="tour"?panX:0),y:mt-128*s}}stage.style.setProperty("--invq",(1/s2).toFixed(3));
+ qc={s:s2,x:W/2-1360*s2+(view=="quartier"?panX:0),y:Math.max(H-h2,Math.min(0,H*.56-h2*.545))+955.7*s2};if(view=="quartier")ox=-over*foc;{const bas=W<=900&&H<=520,mt=bas?66:W>900?82:app.classList.contains("rech")?184:140,mb=bas?66:W>900?100:275,s=Math.min(sc,(H-mt-mb)/1302);hp={s,x:W/2-1360*s+(view=="tour"?panX:0),y:mt-128*s}}stage.style.setProperty("--invq",(1/s2).toFixed(3));
  stage.style.setProperty("--inv",(Math.min(1,.72+W/3600)/sc).toFixed(3));place()}
 
 let hp=null,hq=1;function slide(to,ms){const a=hq,t0=performance.now();return new Promise(res=>{const st=()=>{const u=Math.min(1,(performance.now()-t0)/ms),e=u*u*(3-2*u);hq=a+(to-a)*e;u<1?requestAnimationFrame(st):res()};st()})}
@@ -365,7 +365,7 @@ async function home(){if(busy||view=="tour")return;if(view=="ciel")await plonge(
  await leg(view,true,2.3);view="tour";floor=null;fit();await slide(1,650);done();if(sel)pick(sel)}
 
 function net(){stage.style.willChange='auto';requestAnimationFrame(()=>requestAnimationFrame(()=>stage.style.willChange=''))}
-function done(){net();busy=false;app.classList.remove("fly-on");$("#re").hidden=view!="ciel"||night>.02||!has("intro");$("#pick").hidden=view=="tour"||view=="ciel";$("#card").hidden=$("#link").hidden=view!="tour";fit();avance()}
+function done(){net();busy=false;app.classList.remove("fly-on");$("#re").hidden=view!="ciel"||night>.02||!has("intro");$("#pick").hidden=view=="tour"||view=="ciel";$("#card").hidden=$("#link").hidden=view!="tour";fit();avance();dispatchEvent(new Event("vue"))}
 function chrome(v,f){const tab=v=="tour"?"etage":v;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==tab));$("#sub").textContent=f?(f.v=="etage"?"Étage "+f.n+", ":"")+f.name:V.tour.sub;$("#cur").textContent=f?f.n:"";document.querySelectorAll("#pick li button").forEach(b=>b.classList.toggle("on",f&&b.dataset.f==f.id));
  $("#hint").textContent=v=="ciel"?(innerWidth>900?"Cliquez sur le numéro 1 pour visiter":"Touchez le numéro 1 pour visiter"):v=="tour"?(innerWidth>900?"Choisissez un étage sur la tour. Molette : zoomer sur la façade.":""):innerWidth>900?"Cliquez sur un numéro pour entrer dans la pièce.":"Glissez pour parcourir l'étage, touchez un numéro"}
 [["ciel","Vue du ciel"],["etage","Résidences"],["penthouse","Penthouse"],["rooftop","Rooftop"],["rdc","Accueil"]].forEach(([v,t])=>{const b=document.createElement("button");b.dataset.v=v;b.textContent=t;b.onclick=()=>v=="ciel"?district():v=="etage"?(view=="ciel"?home():view=="tour"?enter(sel&&sel.v=="etage"?sel:F[10]):home()):enter(F.find(f=>f.v==v));$("#nav").append(b)});
@@ -537,5 +537,5 @@ chrome("ciel");show("quartier");setNight(0);fit();done();tick();
 const calme=f=>vit||auto||busy?setTimeout(calme,250,f):f();
 if(WEB){const go=()=>{$("#load").classList.add("off");tg=t0=performance.now()};if(has("intro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){ouvre(0,0);pret("haut").then(go);pret("ciel")}else pret("ciel").then(()=>{go();avance()})}else{has("intro")&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&ouvre(0,0);Promise.all([...document.querySelectorAll("#v_quartier .day,#cb .day,#ip img")].map(i=>i.decode().catch(()=>{}))).then(()=>{$("#load").classList.add("off");tg=t0=performance.now();["etage","penthouse","rooftop","rdc"].forEach((k,i)=>setTimeout(()=>calme(()=>{vid("fly_"+k);vid("fly_"+k+"_r")}),400+i*500));setTimeout(()=>calme(prepare),300);setTimeout(()=>{Z.pretes=true;Z.load(night>.5?"_n":"")},500);if(!matchMedia("(pointer:coarse)").matches)setTimeout(()=>Z.load(night>.5?"":"_n"),900)});}
 </script>
-
+<script src="recherche.js?v=15"></script>
 </body></html>
