@@ -165,6 +165,21 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 @media (max-width:900px){#re{left:50%;translate:-50% 0;bottom:calc(var(--pad) + 118px)}.num span{padding:5px 10px;font-size:12px}.num span i{font-size:14px}.num b{width:32px;height:32px;font-size:14px}.num.go b{width:42px;height:42px}}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style><style id="verre">
+:root{--v-flou:blur(20px) saturate(1.6) brightness(.62);--v-fond:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035)),rgba(22,28,29,.41);--v-plein:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),rgba(22,28,29,.68);--v-bord:rgba(255,255,255,.24);--v-ombre:inset 0 1px 0 rgba(255,255,255,.22),0 8px 28px rgba(8,14,16,.2);--v-clair:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.74));--v-encre:#141b1c;--v-survol:rgba(255,255,255,.16)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--v-fond:var(--v-plein)}}
+@media (prefers-reduced-transparency:reduce){:root{--v-fond:linear-gradient(rgba(28,34,35,.95),rgba(28,34,35,.95));--v-plein:var(--v-fond)}}
+nav,.card,.pin span,.pin.go span,.pick>button,.pick ul,.time,.time output,.dot,.x,.dn,#re,#desc,#ld,.num span,.num.go span,.num b{background:var(--v-fond);-webkit-backdrop-filter:blur(20px) saturate(1.6) brightness(.62);backdrop-filter:blur(20px) saturate(1.6) brightness(.62);border:1px solid var(--v-bord);box-shadow:var(--v-ombre);color:#fff}
+nav button{color:rgba(255,255,255,.88);font-weight:520}nav button:hover{background:var(--v-survol);color:#fff}
+nav button.on,.cta,.pick li button.on{background:var(--v-clair);color:var(--v-encre);box-shadow:inset 0 1px 0 #fff,0 2px 10px rgba(8,14,16,.18)}.cta{font-weight:560}.cta:hover{background:#fff}
+#re:hover,.x:hover,.dn:hover,.pick>button:hover{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.13)),rgba(22,28,29,.42);color:#fff}
+.pin.go b,.num.go span i{color:#fff}.pin.go span,.pin span,.num.go span{color:rgba(255,255,255,.86)}.pin.go:hover span,.pin.go.on span{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.15)),rgba(22,28,29,.42)}
+.num.svc b,.num.svc span,.drag,#pre{background:var(--v-plein);border:1px solid var(--v-bord);color:#fff}.num b,.num.go b,.num.svc b{border:1.5px solid rgba(255,255,255,.85)}
+.num.go:hover b,.num.go.on b,.dot:hover,.dot.on{background:var(--v-clair);color:var(--v-encre)}.dot{border:1.5px solid rgba(255,255,255,.75)}
+.card p,.foot p,#pre p{color:rgba(255,255,255,.84)}
+#box{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04)),rgba(22,28,29,.55);border-color:var(--v-bord);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 90px rgba(0,0,0,.45)}
+#book form{background:var(--v-fond);-webkit-backdrop-filter:blur(20px) saturate(1.6) brightness(.62);backdrop-filter:blur(20px) saturate(1.6) brightness(.62);border:1px solid var(--v-bord);box-shadow:var(--v-ombre);color:#fff}#book{background:rgba(12,16,17,.4)}
+#book input,#book select{background:rgba(255,255,255,.12);border-color:var(--v-bord);color:#fff}#book option{color:var(--v-encre)}#book .go{background:var(--v-clair);color:var(--v-encre)}#book .x{color:#fff;border-color:var(--v-bord);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 </style></head><body>
 <div id="app">
  <div id="world"><div class="stage" id="stage">
